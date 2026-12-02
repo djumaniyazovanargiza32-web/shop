@@ -1,10 +1,19 @@
-<header class="container" xmlns:th="http://www.thymeleaf.org" th:fragment="header">
+<header class="container" xmlns:th="http://www.thymeleaf.org"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:fragment="header">
   <span class="logo">itShop</span>
   <nav>
     <a href="/">Main</a>
     <a href="/about-us">About us</a>
-    <a href="/item/add">Add product</a>
+
+
+    <span sec:authorize="!isAuthenticated()">
     <a href="/login">Sign in</a>
     <a href="/reg">Registration</a>
+    </span>
+
+    <span sec:authorize="isAuthenticated()">
+    <a href="/item/add">Add product</a>
+    <a href="/user">User account</a>
+    </span>
   </nav>
 </header>

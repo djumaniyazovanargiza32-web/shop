@@ -1,9 +1,6 @@
 package com.itproger.shop.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Item {
@@ -16,15 +13,20 @@ public class Item {
 
     private int price;
 
+    @JoinColumn(name = "user_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private User user;
+
     public Item() {
 
     }
 
-    public Item(String title, String info, String image, int price) {
+    public Item(String title, String info, String image, int price, User user) {
         this.title = title;
         this.info = info;
         this.image = image;
         this.price = price;
+        this.user = user;
     }
 
     public long getId() {
@@ -65,5 +67,13 @@ public class Item {
 
     public void setPrice(int price) {
         this.price = price;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

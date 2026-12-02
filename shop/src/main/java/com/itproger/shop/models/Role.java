@@ -1,8 +1,15 @@
 package com.itproger.shop.models;
 
-public enum Role {
+import org.jspecify.annotations.Nullable;
+import org.springframework.security.core.GrantedAuthority;
 
- USER, ADMIN, REDACTOR
+public enum Role implements GrantedAuthority {
+
+ USER, ADMIN, REDACTOR;
 
 
+ @Override
+ public @Nullable String getAuthority() {
+  return name();
+ }
 }

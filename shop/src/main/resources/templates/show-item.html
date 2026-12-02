@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title th:text="${item.title}" />
@@ -12,12 +12,13 @@
         <div>
             <img th:src="${item.image}" th:alt="${item.title}">
                 <h3 th:text="${item.title}" />
-                <p th:text="${item.info}" />
+                <p th:text="${item.info}" /><br>
+            <p th:if="${item.user != null}">Author: <b th:text="${item.user.username}"></b></p>
                 <span th:text="${item.price} + '$'" />
         </div>
     </div>
-    <a th:href="'/item/' + ${item.id} + '/update'" class="edit-btn">Edit</a>
-    <form method="post" th:action="'/item/' + ${item.id} + '/delete'">
+    <a th:href="'/item/' + ${item.id} + '/update'" class="edit-btn" sec:authorize="hasAuthority('USER') || hasAuthority('ADMIN')" >Edit</a>
+    <form method="post" th:action="@{'/item/' + ${item.id} + '/delete'}" sec:authorize="hasAuthority('ADMIN')">
         <button type="submit">Delete</button>
     </form>
     </main>

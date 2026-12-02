@@ -1,5 +1,8 @@
 package com.itproger.shop.controllers;
 
+import com.itproger.shop.models.User;
+import com.itproger.shop.repo.UserRepository;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import com.itproger.shop.models.Item;
@@ -8,11 +11,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import java.security.Principal;
+
 @Controller
 public class ItemController {
 
     @Autowired
     private ItemRepository itemRepository;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @GetMapping("/item/add")
     public String add(){
@@ -21,12 +29,14 @@ public class ItemController {
 
     @PostMapping("/item/add")
     public String store(
+           Principal principal,
             @RequestParam String title,
             @RequestParam String image,
             @RequestParam String price,
             @RequestParam String info
     ){
-   Item item = new Item(title, info, image, Short.parseShort(price));
+        User user = userRepository.findByUsername(principal.getName());
+   Item item = new Item(title, info, image, Short.parseShort(price), user);
    itemRepository.save(item);
    return "redirect:/";
     }

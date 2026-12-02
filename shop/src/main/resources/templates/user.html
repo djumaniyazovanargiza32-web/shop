@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
   <meta charset="UTF-8">
   <title>Personal account</title>
@@ -9,6 +9,7 @@
 <div th:replace="layouts/header :: header"></div>
 <main class="container">
   <h1>Personal account</h1>
+  <p>Hello, <span sec:authentication="name" /> </p>
   <form method="post" th:action="@{/logout}">
     <button type="submit">Login out</button>
   </form>

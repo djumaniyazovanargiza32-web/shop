@@ -9,7 +9,7 @@
 <div th:replace="layouts/header :: header"></div>
 <main class="container">
     <h1>Registration</h1>
-    <form method="post" action="/reg">
+    <form method="post" th:action="@{/reg}">
         <input type="text" name="username" placeholder="Enter your login">
         <input type="email" name="email" placeholder="Enter your email">
         <input type="password" name="password" placeholder="Enter your password">
