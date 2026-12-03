@@ -19,7 +19,8 @@ import javax.sql.DataSource;
 @EnableWebSecurity
 public class WebSecurityConfig {
 
-
+    @Autowired
+    UserDetailsService userService;
     @Autowired
     private UserRepository userRepository;
 
@@ -44,6 +45,7 @@ public class WebSecurityConfig {
 
     @Autowired
     public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception{
+
 
         auth.userDetailsService(userService)
                 .passwordEncoder(new BCryptPasswordEncoder());
